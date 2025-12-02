@@ -1,28 +1,47 @@
-let dogs = [
-  { id: 1, name: "Buddy", breed: "Golden Retriever", age: 3 },
-  { id: 2, name: "Max", breed: "Beagle", age: 5 },
-  { id: 3, name: "Bella", breed: "Poodle", age: 2 },
-  { id: 4, name: "Charlie", breed: "Bulldog", age: 4 },
-  { id: 5, name: "Lucy", breed: "Labrador", age: 6 },
-];
+const { PrismaClient } = require("@prisma/client");
+const prisma = new PrismaClient();
 
-const getAllDogs = () => dogs;
+// 전체 조회
+const getAllDogs = async () => {
+  return await prisma.dogs.findMany(); // model 이름이 Dog이면 prisma.dog.findMany()
+};
 
-const addDog = (dog) => {
-  const newDog = { id: Date.now(), ...dog };
-  dogs.push(newDog);
+// 추가
+const addDog = async (dog) => {
+  // id는 SERIAL(자동 증가)이니까 넘기지 말고 name/breed/age만 전달
+  const newDog = await prisma.dogs.create({
+    data: {
+      name: dog.name,
+      breed: dog.breed,
+      age: dog.age,
+    },
+  });
   return newDog;
 };
 
-const deleteDog = (id) => {
-  dogs = dogs.filter((dog) => dog.id !== id);
+// 삭제
+const deleteDog = async (id) => {
+  await prisma.dogs.delete({
+    where: { id }, // id는 Int 타입
+  });
 };
 
-const updateDog = (id, updatedData) => {
-  const index = dogs.findIndex((dog) => dog.id === id);
-  if (index === -1) return null;
-  dogs[index] = { ...dogs[index], ...updatedData };
-  return dogs[index];
+// 수정
+const updateDog = async (id, updatedData) => {
+  try {
+    const updatedDog = await prisma.dogs.update({
+      where: { id },
+      data: {
+        name: updatedData.name,
+        breed: updatedData.breed,
+        age: updatedData.age,
+      },
+    });
+    return updatedDog;
+  } catch (err) {
+    // 존재하지 않는 id인 경우 등
+    return null;
+  }
 };
 
 module.exports = { getAllDogs, addDog, deleteDog, updateDog };

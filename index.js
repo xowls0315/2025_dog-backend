@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
@@ -14,7 +15,7 @@ app.use(express.json());
 // Routes
 // GET: /
 app.get("/", (req, res) => {
-  res.send("안녕하세요 Dog 서버 입니다.");
+  res.send("안녕하세요 Dog 개 서버 입니다.");
 });
 
 // CRUD Routes for Dogs
@@ -25,5 +26,5 @@ app.put("/dogs/:id", validateDog, dogController.updateDog);
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log("강아지 서버 Start~!");
 });

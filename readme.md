@@ -1,7 +1,7 @@
 0. index
 
 - GET: /
-- 안녕하세요 ~~~ 서버 입니다.
+- 안녕하세요 Dog 서버 입니다.
 
 1. dogs [crud]
    [id, name, breed, age]
